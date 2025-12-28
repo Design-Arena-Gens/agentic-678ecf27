@@ -1,0 +1,252 @@
+.page {
+  --page-bg: #fff5ec;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --border-color: rgba(255, 161, 103, 0.35);
+  --shadow-color: rgba(255, 120, 60, 0.12);
+  --assistant-bg: #ffe8d9;
+  --assistant-border: rgba(255, 145, 77, 0.4);
+  --user-bg: #3c3c49;
+  --user-text: #f8f8ff;
+  --input-bg: rgba(255, 255, 255, 0.94);
+  --input-border: rgba(60, 60, 73, 0.12);
+  --accent: #f05a28;
+  --accent-soft: rgba(240, 90, 40, 0.18);
+  --text-primary: #1d1d26;
+  --text-muted: #5a5a66;
+
+  min-height: 100vh;
+  padding: 48px 16px;
+  background: radial-gradient(circle at 0% 0%, #fff9f4, var(--page-bg));
+  font-family: var(--font-geist-sans);
+  color: var(--text-primary);
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: var(--card-bg);
+  border-radius: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 22px 40px var(--shadow-color);
+  backdrop-filter: blur(24px);
+  padding: 32px;
+  min-height: 70vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.titleBlock h1 {
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.titleBlock p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.stateBadge {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--assistant-bg);
+  border: 1px solid var(--assistant-border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conversation {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 16px 18px;
+  border-radius: 20px;
+  line-height: 1.5;
+  font-size: 15px;
+  position: relative;
+  border: 1px solid transparent;
+  white-space: pre-wrap;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: var(--assistant-bg);
+  border-color: var(--assistant-border);
+  box-shadow: 0 10px 22px rgba(240, 90, 40, 0.08);
+}
+
+.assistant strong {
+  color: var(--accent);
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--user-bg);
+  color: var(--user-text);
+  box-shadow: 0 10px 24px rgba(36, 36, 52, 0.26);
+}
+
+.inputArea {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.inputArea form {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+}
+
+.textInput {
+  flex: 1;
+  border-radius: 16px;
+  border: 1px solid var(--input-border);
+  padding: 14px 16px;
+  font-size: 15px;
+  background: var(--input-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.submitButton {
+  border: none;
+  border-radius: 14px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, #ff7a45, #f05a28);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.submitButton:active {
+  transform: scale(0.98);
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.helper {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 0 24px 24px;
+}
+
+.helper strong {
+  color: var(--accent);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(29, 29, 38, 0.6);
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 12px;
+  }
+
+  .main {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .conversation {
+    padding: 18px;
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
+
+  .inputArea {
+    padding: 16px 0 0;
+    flex-direction: column;
+  }
+
+  .inputArea form {
+    flex-direction: column;
+  }
+
+  .submitButton {
+    width: 100%;
+    padding: 14px 0;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --page-bg: #1a161f;
+    --card-bg: rgba(28, 24, 32, 0.86);
+    --border-color: rgba(240, 90, 40, 0.32);
+    --shadow-color: rgba(0, 0, 0, 0.45);
+    --assistant-bg: rgba(240, 90, 40, 0.14);
+    --assistant-border: rgba(240, 90, 40, 0.34);
+    --user-bg: rgba(255, 255, 255, 0.1);
+    --user-text: #ffffff;
+    --input-bg: rgba(23, 21, 27, 0.94);
+    --input-border: rgba(255, 255, 255, 0.08);
+    --accent-soft: rgba(240, 90, 40, 0.26);
+    --text-primary: #f5f5f7;
+    --text-muted: rgba(240, 240, 252, 0.62);
+  }
+
+  .conversation {
+    background: rgba(17, 13, 22, 0.72);
+  }
+
+  .footer {
+    color: rgba(245, 245, 247, 0.5);
+  }
+}
